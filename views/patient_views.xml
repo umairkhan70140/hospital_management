@@ -1,0 +1,73 @@
+<odoo>
+
+    <!-- Patient List View -->
+    <record id="hospital_patient_list_view" model="ir.ui.view">
+        <field name="name">hospital.patient.list</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="phone"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Patient Form View -->
+    <record id="hospital_patient_form_view" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <form string="Patient">
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                        </group>
+
+                        <group>
+                            <field name="phone"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="address"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Patient Action -->
+    <record id="hospital_patient_action" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Main Menu -->
+    <menuitem
+        id="hospital_management_menu_root"
+        name="Hospital Management"
+        sequence="10"
+    />
+
+
+    <!-- Patient Menu -->
+    <menuitem
+        id="hospital_patient_menu"
+        name="Patients"
+        parent="hospital_management_menu_root"
+        action="hospital_patient_action"
+        sequence="10"
+    />
+
+</odoo>
